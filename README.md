@@ -6,6 +6,8 @@
 
 共有内容とフォルダの用途は [共有プロジェクトの構成](docs/project-contents.md) にまとめています。実行結果やキャッシュは同梱せず、必要な保存先はプロジェクトを開いたときに自動で作ります。発表資料の画像はPowerPoint内に埋め込まれています。
 
+学生向けスライド：[全体版PDF](docs/SatelliteMILS_ResearchEducation.pdf) / [PowerPoint](docs/SatelliteMILS_ResearchEducation.pptx)、[アンローディング版PDF](docs/SatelliteMILS_ResearchEducation_Unloading.pdf) / [PowerPoint](docs/SatelliteMILS_ResearchEducation_Unloading.pptx)。両版の10～17ページで、現行Simscape回路の全体・太陽電池・蓄電・7負荷・SOC監督制御を説明します。
+
 [モデル解説書](docs/SatelliteMILS_ModelGuide.md)に、実装機能・信号の流れ・アルゴリズム・数式・パラメーター・電源連成をまとめています。[PDF版](docs/SatelliteMILS_ModelGuide_v3.pdf)も利用できます。`publishModelGuide`で再生成できます。
 
 MATLAB Functionブロックは処理をインライン展開し、ブロック内で計算式・分岐・状態保持を読める実装にしています。[コード一覧と反映方法](docs/inline-algorithms.md)。

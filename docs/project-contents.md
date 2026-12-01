@@ -31,6 +31,8 @@
 
 発表資料は全体説明用の `SatelliteMILS_ResearchEducation.pptx` / `.pdf` と、磁気アンローディングを扱う `SatelliteMILS_ResearchEducation_Unloading.pptx` を残しています。解説書の編集元はMarkdown、配布版PDFは修正済みのv3のみです。
 
+発表資料は2026-12-01に更新し、全体版32枚・アンローディング版34枚としました。両方にPDFと発表者ノートを添え、10～17ページに現行電源系の章を追加しています。電源導入前のアンローディング性能図は参考結果として明記しています。図の再取得はMATLABの `exportPowerPresentationFigures`、既存スライドの更新とPDF出力はPowerPointを用いる `scripts/updateTeachingSlides.ps1` で行います。
+
 ## 同梱しないもの
 
 `work/` の過去のシミュレーション結果・生成Cコード・作業バックアップ・PDF生成用画像、`cache/` と `tests/slprj/` のキャッシュ、`.slxc`・MEXバイナリ・`.asv`、解説書の旧PDF、発表資料へ埋め込み済みの重複スナップショットを削除しました。発表用に再出力できるアンローディングの4画像は残しています。
