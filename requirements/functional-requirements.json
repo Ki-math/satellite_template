@@ -1,0 +1,1040 @@
+[
+  {
+    "Id": "REQ_SAT_001",
+    "Group": "Navigation",
+    "Equipment": "GNSS受信機・航法処理",
+    "Mode": "通常・ミッション",
+    "Trigger": "有効GNSS測定取得",
+    "Summary": "航法機能は計測時刻に対応する衛星の位置・速度と推定健全性を供給しなければならない。",
+    "ExpectedBehavior": "共通座標系・時刻で位置/速度を出力し、有効性・鮮度・推定不確かさを付与する。",
+    "AcceptanceCriteria": "暫定目標: 位置RMS 5 m、速度RMS 0.1 m/s。適用GNSS可視条件・評価時間・許容不確かさはTBD。",
+    "VerificationMethod": "GNSS信号生成器・受信機/航法HIL試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/GNSSReceiver",
+      "ADCS/ADCSController"
+    ],
+    "ModelSIDs": [
+      "SatelliteGNC:10",
+      "SatelliteMILS:50"
+    ],
+    "FlightAlias": "FR-NAV-001"
+  },
+  {
+    "Id": "REQ_SAT_002",
+    "Group": "CDH",
+    "Equipment": "フライトコンピュータ・時刻管理",
+    "Mode": "通常・ミッション",
+    "Trigger": "時刻指定指令・センサデータ受信",
+    "Summary": "搭載計算機は共通の搭載時刻で指令実行とセンサ情報を管理しなければならない。",
+    "ExpectedBehavior": "計測時刻と受信時刻を区別し、時刻指定作動を期限に合わせる。時計異常時は依存する作動を禁止して報告する。",
+    "AcceptanceCriteria": "時刻精度・許容遅延はTBD。受信順序が変わってもデータ時刻を混同しないこと。",
+    "VerificationMethod": "時刻同期・遅延/順序入替試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/TimeService",
+      "ADCS/ADCSController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:373",
+      "SatelliteGNC:49"
+    ],
+    "FlightAlias": "FR-CDH-002"
+  },
+  {
+    "Id": "REQ_SAT_003",
+    "Group": "Navigation",
+    "Equipment": "スタートラッカ・ジャイロ・姿勢推定",
+    "Mode": "通常・ミッション",
+    "Trigger": "有効姿勢/角速度測定取得",
+    "Summary": "姿勢推定機能は機体の姿勢・角速度と推定健全性を姿勢制御へ供給しなければならない。",
+    "ExpectedBehavior": "センサ時刻と取付け関係を整合させ、有効な測定だけを推定に使用する。推定姿勢の規約を全機能で統一する。",
+    "AcceptanceCriteria": "暫定更新周期0.1 s。姿勢推定誤差配分、センサ取付け較正、健全性閾値はTBD。",
+    "VerificationMethod": "センサ/姿勢推定HIL・較正試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/StarTracker",
+      "ADCS/Gyroscope",
+      "ADCS/ADCSController"
+    ],
+    "ModelSIDs": [
+      "SatelliteGNC:10"
+    ],
+    "FlightAlias": "FR-NAV-002"
+  },
+  {
+    "Id": "REQ_SAT_004",
+    "Group": "Navigation",
+    "Equipment": "センサ監視・航法健全性判定",
+    "Mode": "全制御運用",
+    "Trigger": "測定異常・時刻異常・外れ値",
+    "Summary": "航法機能は無効・古い・不整合な測定を検出し、その測定で制御状態を更新しないようにしなければならない。",
+    "ExpectedBehavior": "有効フラグ、角速度条件、時刻/鮮度、整合性を判定し、棄却理由を報告する。必要なら代替センサまたは退避状態へ移る。",
+    "AcceptanceCriteria": "暫定スタートラッカ有効角速度上限3 deg/s。GNSS外れ値・時刻整合・鮮度閾値はTBD。",
+    "VerificationMethod": "外れ値・故障・タイムスタンプ異常注入",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/StarTracker",
+      "ADCS/GNSSReceiver",
+      "ADCS/ADCSController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:188"
+    ],
+    "FlightAlias": "FR-NAV-004"
+  },
+  {
+    "Id": "REQ_SAT_005",
+    "Group": "ADCS",
+    "Equipment": "太陽センサ・姿勢制御器・太陽電池",
+    "Mode": "省電力・回復",
+    "Trigger": "充電回復が必要で、日照・測定健全性・許容駆動電力が成立する",
+    "Summary": "姿勢制御系は充電回復が必要なとき、許容駆動範囲で太陽電池の受光を確保する姿勢へ移行しなければならない。",
+    "ExpectedBehavior": "地心指向や観測目標よりエネルギー回復を優先し、太陽方向と禁止指向を確認して受光を改善する。駆動不能・食・太陽計測無効時は定義された退避を行い、回復許可後に通常指向へ戻る。",
+    "AcceptanceCriteria": "太陽指向精度、受光改善、禁止指向、移行/復帰期限、最低駆動電力はTBD。条件不成立のまま自動指向を開始しないこと。",
+    "VerificationMethod": "太陽センサ・電源・姿勢制御の回復シーケンス/HIL試験",
+    "Rationale": "省電力状態からの回復に必要な発電を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "ADCS/SunSensor",
+      "ADCS/ADCSController",
+      "EPS/SolarArray",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-ADCS-009"
+  },
+  {
+    "Id": "REQ_SAT_006",
+    "Group": "ADCS",
+    "Equipment": "姿勢誘導・反作用ホイール",
+    "Mode": "通常指向",
+    "Trigger": "地心指向運用が許可された",
+    "Summary": "姿勢制御系は地心指向姿勢と軌道運動に対応する角速度を追従しなければならない。",
+    "ExpectedBehavior": "有効な航法状態から指向目標を生成し、推定姿勢と角速度を用いて誤差を減衰させる。指向可能状態をミッション制御へ報告する。",
+    "AcceptanceCriteria": "暫定目標: 許容初期誤差条件から300 s以内に指向誤差0.1 deg未満。定常精度、初期範囲、擾乱条件はTBD。",
+    "VerificationMethod": "姿勢制御HIL・センサ/アクチュエータ結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/ReactionWheels"
+    ],
+    "ModelSIDs": [
+      "SatelliteGNC:15",
+      "SatelliteGNC:20"
+    ],
+    "FlightAlias": "FR-ADCS-001"
+  },
+  {
+    "Id": "REQ_SAT_007",
+    "Group": "ADCS",
+    "Equipment": "ホイール駆動・磁気トルカ駆動",
+    "Mode": "全駆動運用",
+    "Trigger": "駆動指令が機器能力を超える",
+    "Summary": "姿勢制御系は駆動指令を機器のトルク・変化率・磁気モーメント能力内へ制限しなければならない。",
+    "ExpectedBehavior": "指令制限を適用し、要求と実現駆動の差・飽和を報告する。電源状態による制限も同時に適用する。",
+    "AcceptanceCriteria": "暫定: 各軸トルク0.01 N m、変化率0.02 N m/s、磁気モーメント2 A m²。実機較正・温度/電圧依存能力はTBD。",
+    "VerificationMethod": "駆動限界・電圧/温度条件試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ReactionWheels",
+      "ADCS/Magnetorquers"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:30"
+    ],
+    "FlightAlias": "FR-ADCS-002"
+  },
+  {
+    "Id": "REQ_SAT_008",
+    "Group": "CDH",
+    "Equipment": "フライトコンピュータ・故障管理",
+    "Mode": "全運用",
+    "Trigger": "タスク停止・応答欠落",
+    "Summary": "搭載計算機は制御タスクの停止または期限超過を検出し、安全な駆動状態へ移行しなければならない。",
+    "ExpectedBehavior": "ウォッチドッグと実行監視で異常を検出し、故障機能の出力を無効化する。再起動と復帰は明示した条件に従う。",
+    "AcceptanceCriteria": "制御期限・検出時間・再起動回数上限はTBD。異常中に無制限の駆動を継続しないこと。",
+    "VerificationMethod": "搭載ソフトウェア期限・ウォッチドッグ/HIL試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "CDH/FaultManagement",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-CDH-003"
+  },
+  {
+    "Id": "REQ_SAT_009",
+    "Group": "TTC",
+    "Equipment": "通信系・搭載記憶装置",
+    "Mode": "通信回復",
+    "Trigger": "通信窓が開く・リンクが回復する",
+    "Summary": "通信系は重要な状態・故障情報を優先して送信し、未送達データを保持しなければならない。",
+    "ExpectedBehavior": "故障/状態を観測データより優先し、受信確認に応じて送達管理する。通信断で履歴を消失させない。",
+    "AcceptanceCriteria": "優先度、再送、保持、受信確認方式はTBD。リンク断/回復で整合を確認すること。",
+    "VerificationMethod": "地上系との通信断/再送結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "TTC/Transceiver",
+      "CDH/MassMemory"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-TTC-003"
+  },
+  {
+    "Id": "REQ_SAT_010",
+    "Group": "System",
+    "Equipment": "搭載計算機・故障管理",
+    "Mode": "全運用",
+    "Trigger": "競合する運用指令・保護事象",
+    "Summary": "衛星は安全保護を姿勢保持、通信待受け、ミッション実行より優先しなければならない。",
+    "ExpectedBehavior": "低電力・機器故障・温度保護時にはミッション許可を取り消し、安全に必要な機能を残す。安全保護を解除する条件を通常指令とは別に判定する。",
+    "AcceptanceCriteria": "同時事象で矛盾する給電・駆動を発生させないこと。優先順位は安全保護→最低限の航法/姿勢維持・通信→ミッション。",
+    "VerificationMethod": "競合指令・故障注入試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/FaultManagement",
+      "EPS/PCDU",
+      "Payload/PayloadController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-SYS-002"
+  },
+  {
+    "Id": "REQ_SAT_011",
+    "Group": "ADCS",
+    "Equipment": "磁気トルカ・磁気/角速度測定",
+    "Mode": "デタンブリング",
+    "Trigger": "分離後または高角速度からの回復要求",
+    "Summary": "姿勢制御系は許可されたデタンブリング状態で角速度を低減し、指向制御へ移行可能な状態を判定しなければならない。",
+    "ExpectedBehavior": "磁気場と角速度の有効性を確認し、回転エネルギーを減少させる。移行条件を満たすまでミッションを禁止する。",
+    "AcceptanceCriteria": "暫定評価例: 初期3 deg/s以下から600 s以内に0.1 deg/s以下。適用軌道磁場・初期範囲・移行判定時間はTBD。",
+    "VerificationMethod": "磁場環境を含むデタンブリングHIL",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/Magnetorquers",
+      "ADCS/Magnetometer"
+    ],
+    "ModelSIDs": [
+      "MagnetorquerControl:3"
+    ],
+    "FlightAlias": "FR-ADCS-004"
+  },
+  {
+    "Id": "REQ_SAT_012",
+    "Group": "Navigation",
+    "Equipment": "姿勢推定・ジャイロ",
+    "Mode": "通常・一時欠測",
+    "Trigger": "新規の有効スタートラッカ測定がない",
+    "Summary": "姿勢推定機能は有効な星姿勢測定がない間、ジャイロにより姿勢を伝播し、推定品質の低下を報告しなければならない。",
+    "ExpectedBehavior": "古い姿勢値を新規測定として再利用せず、遅延を補償して新規有効測定で補正する。許容欠測時間を超えたらミッション許可を取り消す。",
+    "AcceptanceCriteria": "暫定スタートラッカ周期0.2 s、遅延0.1 s。最大欠測時間・品質低下基準はTBD。",
+    "VerificationMethod": "星姿勢欠測・遅延・再捕捉試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/StarTracker",
+      "ADCS/Gyroscope"
+    ],
+    "ModelSIDs": [
+      "SatelliteGNC:51"
+    ],
+    "FlightAlias": "FR-NAV-003"
+  },
+  {
+    "Id": "REQ_SAT_013",
+    "Group": "CDH",
+    "Equipment": "フライトコンピュータ・通信機器",
+    "Mode": "全運用",
+    "Trigger": "地上指令受信",
+    "Summary": "搭載計算機は完全性と作動条件を確認した指令だけを実行しなければならない。",
+    "ExpectedBehavior": "誤り・重複・期限切れ・状態不適合の指令を拒否し、受理/拒否と理由を応答する。認証・権限条件も指令仕様に従って確認する。",
+    "AcceptanceCriteria": "CRC等の完全性異常、シーケンス重複、期限切れ、不許可状態の試験で作動しないこと。認証方式はTBD。",
+    "VerificationMethod": "通信プロトコル・指令管理結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "CDH/FlightComputer",
+      "TTC/Transceiver"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-CDH-001"
+  },
+  {
+    "Id": "REQ_SAT_014",
+    "Group": "Thermal",
+    "Equipment": "温度センサ・熱制御器",
+    "Mode": "温度維持",
+    "Trigger": "温度計測が無効・不整合",
+    "Summary": "熱制御系は無効な温度計測を検出し、機器を損傷させないヒータ状態へ移行しなければならない。",
+    "ExpectedBehavior": "センサ断線・範囲外・固着を識別し、代替監視または保護停止を選ぶ。",
+    "AcceptanceCriteria": "故障判定、代替方針、フェイルセーフ状態は機器ごとにTBD。",
+    "VerificationMethod": "センサ断線・固着・不整合注入",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Thermal/TemperatureSensors",
+      "Thermal/ThermalController"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-THM-003"
+  },
+  {
+    "Id": "REQ_SAT_015",
+    "Group": "ADCS",
+    "Equipment": "姿勢/レート制御器",
+    "Mode": "指向・飽和回復",
+    "Trigger": "駆動飽和または給電制限が継続する",
+    "Summary": "姿勢制御系は飽和中の積分蓄積を抑え、制限解除後に安定した制御へ復帰しなければならない。",
+    "ExpectedBehavior": "実現可能な駆動に合わせて制御器状態を管理し、解除直後の大きな逆方向駆動や持続振動を防ぐ。",
+    "AcceptanceCriteria": "回復時間・オーバーシュートの許容値はTBD。長時間飽和・電力制限の解除を含めて安定性を確認する。",
+    "VerificationMethod": "飽和・給電制限解除の制御HIL試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/ReactionWheels"
+    ],
+    "ModelSIDs": [
+      "SatelliteGNC:20"
+    ],
+    "FlightAlias": "FR-ADCS-003"
+  },
+  {
+    "Id": "REQ_SAT_016",
+    "Group": "ADCS",
+    "Equipment": "磁気場監視・磁気トルカ",
+    "Mode": "磁気駆動運用",
+    "Trigger": "磁場測定が無効または小さすぎる",
+    "Summary": "姿勢制御系は磁場に基づく駆動が成立しないとき磁気駆動を抑制し、状態を報告しなければならない。",
+    "ExpectedBehavior": "無効磁場による過大な配分計算を防ぎ、駆動可能な他の手段または退避状態を選ぶ。",
+    "AcceptanceCriteria": "暫定最低磁場5 µT。無効/低磁場時に過大指令を出さないこと。代替/退避方針はTBD。",
+    "VerificationMethod": "低磁場・磁気センサ故障注入",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/Magnetometer",
+      "ADCS/Magnetorquers",
+      "ADCS/ADCSController"
+    ],
+    "ModelSIDs": [
+      "MagnetorquerControl:3"
+    ],
+    "FlightAlias": "FR-ADCS-006"
+  },
+  {
+    "Id": "REQ_SAT_017",
+    "Group": "ADCS",
+    "Equipment": "ホイール・磁気トルカ・角運動量管理",
+    "Mode": "通常指向",
+    "Trigger": "ホイール角運動量がアンローディング開始基準に達する",
+    "Summary": "姿勢制御系は指向を維持しながらホイール角運動量を放出し、容量余裕を回復しなければならない。",
+    "ExpectedBehavior": "磁気トルカの実現トルクとホイール駆動を協調し、開始/停止ヒステリシスを持って動作する。放出不能時はミッションを制限し報告する。",
+    "AcceptanceCriteria": "暫定: 各軸容量0.05 N m s、開始誤差ノルム0.01、停止0.003 N m s。指向中の誤差・放出時間・余裕はTBD。",
+    "VerificationMethod": "ホイール蓄積・磁気場変動・指向結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/ReactionWheels",
+      "ADCS/Magnetorquers"
+    ],
+    "ModelSIDs": [
+      "MagnetorquerControl:3",
+      "SatelliteMILS:229"
+    ],
+    "FlightAlias": "FR-ADCS-005"
+  },
+  {
+    "Id": "REQ_SAT_018",
+    "Group": "System",
+    "Equipment": "搭載計算機・各系統制御器",
+    "Mode": "全運用",
+    "Trigger": "電源投入・運用状態変更",
+    "Summary": "衛星は起動、デタンブリング、通常指向、ミッション運用、省電力、復帰の運用状態を管理しなければならない。",
+    "ExpectedBehavior": "各状態で許可する機器、姿勢目標、給電枝、通信動作を一貫して選択し、遷移理由と時刻を記録する。アクチュエータ構成の選択と運用状態を区別する。",
+    "AcceptanceCriteria": "状態と許可表を地上から確認できること。遷移ガードが成立しない指令は拒否すること。状態遷移期限はTBD。",
+    "VerificationMethod": "運用シーケンス試験・搭載ソフトウェア/HIL試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/FlightComputer",
+      "CDH/FaultManagement",
+      "ADCS/ADCSController",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:329"
+    ],
+    "FlightAlias": "FR-SYS-001"
+  },
+  {
+    "Id": "REQ_SAT_019",
+    "Group": "CDH",
+    "Equipment": "フライトコンピュータ・不揮発メモリ",
+    "Mode": "起動・復帰",
+    "Trigger": "再起動・電源復帰",
+    "Summary": "搭載計算機は再起動後に設定の完全性を確認し、安全な初期状態から運用を再開しなければならない。",
+    "ExpectedBehavior": "保存設定と履歴を検証し、不正なら安全既定値を使用する。展開/推進等の危険な作動許可を自動復元しない。",
+    "AcceptanceCriteria": "設定破損・リセット途中・電源断の試験で安全初期化すること。保持対象はTBD。",
+    "VerificationMethod": "電源断・設定破損・再起動試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "CDH/FlightComputer",
+      "CDH/MassMemory",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-CDH-004"
+  },
+  {
+    "Id": "REQ_SAT_020",
+    "Group": "CDH",
+    "Equipment": "搭載記憶装置",
+    "Mode": "ミッション・通信不可",
+    "Trigger": "観測/イベントデータ生成",
+    "Summary": "搭載計算機は観測データと重要イベントを保持し、容量不足時に定義された優先順位で管理しなければならない。",
+    "ExpectedBehavior": "通信断中も重要故障履歴と観測データを保存し、満杯なら重要履歴を保護してデータ取得を制限する。",
+    "AcceptanceCriteria": "保持容量、保護対象、廃棄規則はTBD。確認前の重要データを無断消去しないこと。",
+    "VerificationMethod": "メモリ満杯・通信断・再起動結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "CDH/MassMemory",
+      "Payload/PayloadController"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-CDH-006"
+  },
+  {
+    "Id": "REQ_SAT_021",
+    "Group": "System",
+    "Equipment": "搭載計算機・電源/通信機器",
+    "Mode": "省電力・故障退避",
+    "Trigger": "重大故障・エネルギー不足",
+    "Summary": "衛星は重大故障またはエネルギー不足時に、地上回復操作を可能にする最低限の機能を維持しなければならない。",
+    "ExpectedBehavior": "ミッション負荷を停止し、電源監視、必要な温度維持、最低限の状態推定、地上指令待受けを優先する。供給不能なら安全停止を実施する。",
+    "AcceptanceCriteria": "維持機器表と必要電力予算を定義すること。電源不足を隠して正常状態として報告しないこと。具体的安全停止/再起動条件はTBD。",
+    "VerificationMethod": "長時間低電力・回復シーケンス試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/FaultManagement",
+      "EPS/PCDU",
+      "TTC/Transceiver",
+      "Thermal/ThermalController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-SYS-004"
+  },
+  {
+    "Id": "REQ_SAT_022",
+    "Group": "EPS",
+    "Equipment": "太陽電池・電力変換器",
+    "Mode": "日照・食",
+    "Trigger": "発電条件が変化する",
+    "Summary": "電源系は日照条件で利用可能な発電電力を取り込み、食または発電不能時にバッテリ給電へ移行しなければならない。",
+    "ExpectedBehavior": "照度・入射角・温度による発電変化を受け入れ、発電側への逆流を防ぐ。移行中に重要負荷の給電を維持する。",
+    "AcceptanceCriteria": "太陽電池I-V仕様、変換効率と移行過渡はTBD。暫定パネル面積0.24 m²・基準効率28%。",
+    "VerificationMethod": "太陽電池模擬電源・日照/食遷移試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/SolarArray",
+      "EPS/ChargeController",
+      "EPS/Battery"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:395"
+    ],
+    "FlightAlias": "FR-EPS-002"
+  },
+  {
+    "Id": "REQ_SAT_023",
+    "Group": "EPS",
+    "Equipment": "バッテリ監視・電源監督",
+    "Mode": "全給電運用",
+    "Trigger": "電池計測更新",
+    "Summary": "電源系は電圧・電流・温度と電荷状態を監視し、残存電力と計測健全性を報告しなければならない。",
+    "ExpectedBehavior": "実測値と電荷推定を時刻付きで更新し、異常・不確かさを区別する。故障計測だけで危険な充放電許可を与えない。",
+    "AcceptanceCriteria": "電圧/電流/SOC精度・温度計測精度と更新周期はTBD。暫定監督更新0.1 s。",
+    "VerificationMethod": "ADC/監視回路較正・SOC推定・センサ故障試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/Battery",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:480"
+    ],
+    "FlightAlias": "FR-EPS-004"
+  },
+  {
+    "Id": "REQ_SAT_024",
+    "Group": "EPS",
+    "Equipment": "バッテリ保護・配電器",
+    "Mode": "電池保護",
+    "Trigger": "低電圧・深放電または電池温度異常",
+    "Summary": "電源系は電池の損傷を防ぐため、保護条件に達した電池の放電を制限または遮断しなければならない。",
+    "ExpectedBehavior": "セル/パック電圧と温度を監視し、最低残量を保護する。保護解除条件と安全停止を明示する。",
+    "AcceptanceCriteria": "セル下限電圧・温度・遅延・ハードウェア遮断条件はTBD。暫定予約SOC2%、駆動抑制バス電圧20 V。",
+    "VerificationMethod": "電池保護回路・低電圧/温度異常試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/Battery",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-EPS-007"
+  },
+  {
+    "Id": "REQ_SAT_025",
+    "Group": "EPS",
+    "Equipment": "配電器・各機器制御器",
+    "Mode": "全給電運用",
+    "Trigger": "許可給電量に対して負荷要求が過大",
+    "Summary": "電源系は供給可能量に応じて負荷要求を調整し、要求電力と実給電を区別して報告しなければならない。",
+    "ExpectedBehavior": "重要枝を優先し、拒否・制限・実給電不足を通知する。負荷制御器は給電通知に従って作動可否を変更する。",
+    "AcceptanceCriteria": "供給上限と枝要求の整合を確認すること。監督目標40 Wの充放電は暫定値、実機電流上限はTBD。",
+    "VerificationMethod": "負荷予算超過・供給低下の機器結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FlightComputer",
+      "Payload/PayloadController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359",
+      "SatelliteMILS:480"
+    ],
+    "FlightAlias": "FR-EPS-009"
+  },
+  {
+    "Id": "REQ_SAT_026",
+    "Group": "EPS",
+    "Equipment": "配電器・搭載計算機",
+    "Mode": "省電力",
+    "Trigger": "SOCが省電力開始基準以下になる",
+    "Summary": "電源系は残存エネルギーが不足したとき、優先順位に従って任意負荷を停止しなければならない。",
+    "ExpectedBehavior": "追加送信・展開・推進・ペイロードを停止し、必要な制御・監視・待受け・ヒータを優先する。実給電不能を報告する。",
+    "AcceptanceCriteria": "暫定開始SOC25%、駆動停止SOC10%。重要機器表と各枝の優先順位を構成管理すること。",
+    "VerificationMethod": "低SOC・競合負荷・配電結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-EPS-005"
+  },
+  {
+    "Id": "REQ_SAT_027",
+    "Group": "ADCS",
+    "Equipment": "姿勢制御器・電源監督",
+    "Mode": "省電力・復帰",
+    "Trigger": "電源系から駆動制限または解除が通知される",
+    "Summary": "姿勢制御系は電源制限に従って駆動を抑え、解除後は姿勢と機器状態を確認して制御を再開しなければならない。",
+    "ExpectedBehavior": "制限中も推定健全性を管理し、停止したホイールの状態を消失扱いにしない。解除時に制御器状態と指向許可を再確認する。",
+    "AcceptanceCriteria": "暫定省電力駆動上限は通常の35%。停止/復帰時の制御器再初期化、指向回復条件はTBD。",
+    "VerificationMethod": "電力制限・復帰HIL試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "EPS/PCDU",
+      "ADCS/ReactionWheels"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:30",
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-ADCS-008"
+  },
+  {
+    "Id": "REQ_SAT_028",
+    "Group": "System",
+    "Equipment": "搭載計算機・展開/推進制御器",
+    "Mode": "起動・打上げ",
+    "Trigger": "分離確認以前・安全許可なし",
+    "Summary": "衛星は分離と作動許可を確認するまで展開機構と推進機器の作動を禁止しなければならない。",
+    "ExpectedBehavior": "起動時・再起動時の既定値は作動禁止。独立した分離状態と許可条件を確認して解除する。",
+    "AcceptanceCriteria": "禁止中の任意の誤指令で展開・バルブ開放を起こさないこと。解除条件・独立性はTBD。",
+    "VerificationMethod": "安全インターロック試験・故障注入",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "CDH/FlightComputer",
+      "Structure/DeploymentMechanisms",
+      "Propulsion/PropulsionController"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-SYS-003"
+  },
+  {
+    "Id": "REQ_SAT_029",
+    "Group": "Thermal",
+    "Equipment": "温度監視・ヒータ",
+    "Mode": "温度維持",
+    "Trigger": "温度がヒータ投入基準以下になる",
+    "Summary": "熱制御系は許可範囲の低温時にヒータを作動させ、停止温度に達するまで状態を維持しなければならない。",
+    "ExpectedBehavior": "有効な温度計測と電源許可に基づきヒータを制御し、開始/停止のヒステリシスを適用する。",
+    "AcceptanceCriteria": "暫定投入285 K、停止290 K、ヒータ8 W。機器ごとの温度範囲・配置・誤差配分はTBD。",
+    "VerificationMethod": "熱真空・ヒータ/温度監視結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "Thermal/ThermalController",
+      "Thermal/TemperatureSensors",
+      "Thermal/Heaters"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:337",
+      "SatelliteMILS:382"
+    ],
+    "FlightAlias": "FR-THM-001"
+  },
+  {
+    "Id": "REQ_SAT_030",
+    "Group": "System",
+    "Equipment": "搭載計算機・各系統監視",
+    "Mode": "全運用",
+    "Trigger": "状態変化・故障発生",
+    "Summary": "衛星は運用状態、機器健全性、保護状態と遷移理由を地上へ報告しなければならない。",
+    "ExpectedBehavior": "状態・時刻・有効性を含むイベントと定期テレメトリを保存し、通信可能時に送信する。",
+    "AcceptanceCriteria": "故障の発生/解除と運用遷移を区別できること。項目、周期、保持容量はTBD。",
+    "VerificationMethod": "テレメトリ仕様レビュー・地上系結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/MassMemory",
+      "TTC/Transceiver",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:480"
+    ],
+    "FlightAlias": "FR-SYS-005"
+  },
+  {
+    "Id": "REQ_SAT_031",
+    "Group": "TTC",
+    "Equipment": "送信機・電源監督",
+    "Mode": "送信",
+    "Trigger": "送信許可とエネルギー余裕が成立する",
+    "Summary": "通信系は送信許可と電力余裕を確認して送信し、安全保護要求時には送信電力を低減または停止しなければならない。",
+    "ExpectedBehavior": "待受けと追加送信負荷を区別し、送信不可の理由を搭載計算機へ通知する。通信窓とデータ優先度に従って送信する。",
+    "AcceptanceCriteria": "送信出力、データ率、通信窓はTBD。暫定待受け2 W、追加送信8 Wの電力予算。",
+    "VerificationMethod": "送信機/配電/運用制御の結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "TTC/Transceiver",
+      "EPS/PCDU",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:337",
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-TTC-002"
+  },
+  {
+    "Id": "REQ_SAT_032",
+    "Group": "Structure",
+    "Equipment": "展開機構・展開制御器",
+    "Mode": "展開",
+    "Trigger": "分離確認・給電余裕・展開許可が成立する",
+    "Summary": "展開機構は安全条件を確認した作動要求に従い、展開を実行し完了状態を報告しなければならない。",
+    "ExpectedBehavior": "作動中の電流・時間と完了センサを監視する。電力不足・故障時の停止/再試行は機構安全条件に従う。",
+    "AcceptanceCriteria": "許可条件、作動時間、最大電流、完了判定、再試行可否はTBD。",
+    "VerificationMethod": "機構/配電/制御器結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Structure/DeploymentMechanisms",
+      "EPS/PCDU",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-STR-001"
+  },
+  {
+    "Id": "REQ_SAT_033",
+    "Group": "Propulsion",
+    "Equipment": "推進制御器・弁・スラスタ",
+    "Mode": "推進作動",
+    "Trigger": "推進許可・姿勢条件・給電余裕が成立する",
+    "Summary": "推進系は安全許可と姿勢・電源条件を満たした要求にだけ応答して作動しなければならない。",
+    "ExpectedBehavior": "要求作動量と実行履歴を管理し、許可喪失時には安全な停止を実施する。",
+    "AcceptanceCriteria": "推進方式、推力、作動量、最大時間、姿勢誤差、電力上限はTBD。暫定負荷予算25 W。",
+    "VerificationMethod": "推進機器/姿勢/電源インターロック結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Propulsion/PropulsionController",
+      "Propulsion/ValveAssembly",
+      "Propulsion/Thrusters"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-PROP-001"
+  },
+  {
+    "Id": "REQ_SAT_034",
+    "Group": "Payload",
+    "Equipment": "ミッション機器・配電/運用制御器",
+    "Mode": "ミッション中",
+    "Trigger": "安全保護または運用条件喪失",
+    "Summary": "ミッション機器は安全保護要求または運用条件の喪失時に観測を停止し、定義された安全状態へ移行しなければならない。",
+    "ExpectedBehavior": "新規取得を止め、取得済みデータを保護し、必要な停止処理を行う。突然の給電遮断への耐性を確保する。",
+    "AcceptanceCriteria": "停止期限、データ保護、遮断順序はTBD。低SOCで観測を継続しないこと。",
+    "VerificationMethod": "条件喪失・電源断・停止結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "Payload/PayloadController",
+      "EPS/PCDU",
+      "CDH/MassMemory"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-PLD-002"
+  },
+  {
+    "Id": "REQ_SAT_035",
+    "Group": "EPS",
+    "Equipment": "太陽電池・電力変換器・配電器",
+    "Mode": "全給電運用",
+    "Trigger": "機器へ給電する",
+    "Summary": "電源系は許容入力範囲内の電力を各許可機器へ供給し、電圧異常を検出しなければならない。",
+    "ExpectedBehavior": "負荷変化と発電変動に対してバス電圧を許容範囲に管理し、供給可能性と電圧異常を報告する。",
+    "AcceptanceCriteria": "暫定公称28 V、動作範囲20〜30 V。リップル、過渡時間、許容ピークはTBD。",
+    "VerificationMethod": "電源/負荷ステップ・環境条件試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/PCDU",
+      "EPS/ChargeController"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:395"
+    ],
+    "FlightAlias": "FR-EPS-001"
+  },
+  {
+    "Id": "REQ_SAT_036",
+    "Group": "CDH",
+    "Equipment": "フライトコンピュータ・状態監視",
+    "Mode": "全運用",
+    "Trigger": "機器異常・復旧要求",
+    "Summary": "搭載計算機は故障機器を識別し、故障の波及を抑える隔離と回復操作を実施しなければならない。",
+    "ExpectedBehavior": "機器応答・電源・計測健全性を照合し、故障枝を停止する。段階的な再試行と復帰判定を行う。",
+    "AcceptanceCriteria": "隔離条件、再試行回数、復帰確認時間はTBD。復帰失敗を正常扱いしないこと。",
+    "VerificationMethod": "FDIR故障注入・復旧シーケンス試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "CDH/FaultManagement",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-CDH-005"
+  },
+  {
+    "Id": "REQ_SAT_037",
+    "Group": "ADCS",
+    "Equipment": "アクチュエータ監視・姿勢制御器",
+    "Mode": "全制御運用",
+    "Trigger": "ホイール容量・駆動応答異常",
+    "Summary": "姿勢制御系は要求駆動と実現応答の不一致を検出し、能力低下に応じて制御とミッション許可を変更しなければならない。",
+    "ExpectedBehavior": "飽和と故障を区別し、使用可能な機器を再配分する。制御不能なら安全退避と地上報告を行う。",
+    "AcceptanceCriteria": "故障判定閾値、再配分、検出/退避期限はTBD。飽和フラグだけを故障判定の代用としないこと。",
+    "VerificationMethod": "応答欠落・容量飽和・故障機器結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "ADCS/ADCSController",
+      "ADCS/ReactionWheels",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:229"
+    ],
+    "FlightAlias": "FR-ADCS-007"
+  },
+  {
+    "Id": "REQ_SAT_038",
+    "Group": "EPS",
+    "Equipment": "バッテリ・充電器",
+    "Mode": "充電",
+    "Trigger": "余剰発電が利用可能",
+    "Summary": "電源系はバッテリの許容電圧・電流・温度範囲で充電し、満充電時には充電を抑制しなければならない。",
+    "ExpectedBehavior": "電池状態に応じた充電方式を使用し、過充電・過温度を防ぐ。余剰電力を安全に抑制または処理する。",
+    "AcceptanceCriteria": "セル上限電圧、CC/CV条件、温度範囲はTBD。暫定公称エネルギー80 Wh、監督充電目標40 W。",
+    "VerificationMethod": "セル/パック充電器結合・満充電/温度異常試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/Battery",
+      "EPS/ChargeController",
+      "EPS/PCDU"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359",
+      "SatelliteMILS:395"
+    ],
+    "FlightAlias": "FR-EPS-003"
+  },
+  {
+    "Id": "REQ_SAT_039",
+    "Group": "EPS",
+    "Equipment": "配電器・搭載計算機",
+    "Mode": "復帰",
+    "Trigger": "SOCが復帰基準に達する",
+    "Summary": "電源系は回復状態を確認して段階的に負荷を復帰させ、頻繁な給電切替を防がなければならない。",
+    "ExpectedBehavior": "開始/復帰ヒステリシスと保持時間を使用し、突入電流と再低下を監視する。復帰失敗時には再遮断する。",
+    "AcceptanceCriteria": "暫定通常復帰SOC35%、駆動停止から省電力復帰25%。保持時間・段階投入・突入上限はTBD。",
+    "VerificationMethod": "SOC往復・負荷再投入・復帰失敗試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:359"
+    ],
+    "FlightAlias": "FR-EPS-006"
+  },
+  {
+    "Id": "REQ_SAT_040",
+    "Group": "EPS",
+    "Equipment": "枝別配電保護器",
+    "Mode": "全給電運用",
+    "Trigger": "過電流・短絡が発生する",
+    "Summary": "配電器は故障した給電枝を隔離し、健全な重要枝への給電を維持しなければならない。",
+    "ExpectedBehavior": "枝別の過電流・短絡を検出して遮断し、故障枝・時刻・理由を記録する。再投入は許可と故障確認を要する。",
+    "AcceptanceCriteria": "枝ごとの電流閾値、遮断時間、再試行回数はTBD。単一枝短絡で全バス停止を起こさないこと。",
+    "VerificationMethod": "短絡・過電流・再投入結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-EPS-008"
+  },
+  {
+    "Id": "REQ_SAT_041",
+    "Group": "EPS",
+    "Equipment": "電源・機器起動管理",
+    "Mode": "起動・復帰",
+    "Trigger": "複数機器の給電開始",
+    "Summary": "電源系は突入電流によるバス電圧低下を抑えて機器を起動しなければならない。",
+    "ExpectedBehavior": "投入順序・間隔・電流制限を管理し、電圧安定と機器応答を確認して次の枝を投入する。",
+    "AcceptanceCriteria": "枝別突入上限・間隔・安定判定期限はTBD。起動失敗を監視し安全な停止へ戻ること。",
+    "VerificationMethod": "機器起動・コンデンサ/負荷突入試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "Partial",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [
+      "SatelliteMILS:395"
+    ],
+    "FlightAlias": "FR-EPS-010"
+  },
+  {
+    "Id": "REQ_SAT_042",
+    "Group": "TTC",
+    "Equipment": "受信機・搭載計算機",
+    "Mode": "省電力を含む待受け",
+    "Trigger": "地上指令が到着する",
+    "Summary": "通信系は許可された待受け状態で地上指令を受信し、指令管理へ配送しなければならない。",
+    "ExpectedBehavior": "省電力時も待受け機能を優先対象として維持し、受信データの完全性・時刻を付与する。",
+    "AcceptanceCriteria": "通信周波数、感度、リンク可視条件、受信遅延はTBD。低電力時の待受け予算を満たすこと。",
+    "VerificationMethod": "地上局/受信機・低電力結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "TTC/Transceiver",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-TTC-001"
+  },
+  {
+    "Id": "REQ_SAT_043",
+    "Group": "Thermal",
+    "Equipment": "温度保護・機器制御器",
+    "Mode": "全運用",
+    "Trigger": "過温度・ヒータ異常",
+    "Summary": "熱制御系は機器の許容温度を超えるおそれがあるとき、発熱負荷または異常ヒータを停止しなければならない。",
+    "ExpectedBehavior": "過温度を検出して負荷低減・ヒータ遮断と地上報告を行い、回復確認後に再許可する。",
+    "AcceptanceCriteria": "過温度閾値、保護期限、独立遮断、復帰時間はTBD。",
+    "VerificationMethod": "熱真空・ヒータ固着/過温度故障試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Thermal/ThermalController",
+      "Thermal/Heaters",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-THM-002"
+  },
+  {
+    "Id": "REQ_SAT_044",
+    "Group": "Structure",
+    "Equipment": "機体構造・搭載機器支持",
+    "Mode": "全飛行環境",
+    "Trigger": "打上げ・展開・運用負荷",
+    "Summary": "衛星構造は搭載機器の支持と必要な取付け関係を飛行環境で維持しなければならない。",
+    "ExpectedBehavior": "機器の保持・取付けアライメント・必要な放熱/接地経路を維持し、展開後の姿勢制御用機体特性を構成管理する。",
+    "AcceptanceCriteria": "暫定基準質量12 kg。強度、振動、アライメント、慣性変化の許容値はTBD。",
+    "VerificationMethod": "構造・振動・熱真空・機体特性同定",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Structure/BusStructure"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-STR-002"
+  },
+  {
+    "Id": "REQ_SAT_045",
+    "Group": "Propulsion",
+    "Equipment": "推進制御器・弁",
+    "Mode": "異常停止",
+    "Trigger": "作動中に停止要求・故障を検出する",
+    "Summary": "推進系は停止要求または故障時に推力発生を停止し、安全な弁状態を確認しなければならない。",
+    "ExpectedBehavior": "故障検出時の弁閉鎖と残留作動を監視し、停止確認が得られなければ追加保護と報告を行う。",
+    "AcceptanceCriteria": "閉鎖時間、残留推力、弁確認方法、冗長保護はTBD。",
+    "VerificationMethod": "弁/駆動故障・停止シーケンス試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Propulsion/PropulsionController",
+      "Propulsion/ValveAssembly",
+      "CDH/FaultManagement"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-PROP-002"
+  },
+  {
+    "Id": "REQ_SAT_046",
+    "Group": "Payload",
+    "Equipment": "ミッション機器・運用制御器",
+    "Mode": "ミッション",
+    "Trigger": "指向・航法健全性・電源・温度・運用許可が成立する",
+    "Summary": "ミッション機器は必要な運用条件がすべて成立してから観測を開始しなければならない。",
+    "ExpectedBehavior": "指向達成、推定品質、給電、温度を確認して作動し、許可状態と実行開始を搭載計算機へ報告する。",
+    "AcceptanceCriteria": "必要指向精度・航法品質・温度範囲・観測窓はTBD。暫定電力予算12 W。",
+    "VerificationMethod": "ミッション/ADCS/電源/熱系結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Payload/PayloadController",
+      "Payload/MissionInstrument",
+      "CDH/FlightComputer"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-PLD-001"
+  },
+  {
+    "Id": "REQ_SAT_047",
+    "Group": "Payload",
+    "Equipment": "ミッション機器・データ処理器",
+    "Mode": "データ取得",
+    "Trigger": "観測データが生成される",
+    "Summary": "ミッション機器は観測時刻と関連する姿勢・位置・品質情報をデータに付与し、搭載記憶装置へ引き渡さなければならない。",
+    "ExpectedBehavior": "観測と航法情報の時刻を対応付け、欠測・品質低下を明示し、転送/保持の完全性を確認する。",
+    "AcceptanceCriteria": "データ形式、時刻精度、転送帯域、保持方針はTBD。",
+    "VerificationMethod": "観測データ/航法/記憶装置結合試験",
+    "Rationale": "衛星の安全性・運用継続性と機能間の整合を確保する。",
+    "Status": "Draft",
+    "Coverage": "NotImplemented",
+    "BusComponents": [
+      "Payload/PayloadController",
+      "CDH/MassMemory",
+      "CDH/TimeService"
+    ],
+    "ModelSIDs": [],
+    "FlightAlias": "FR-PLD-003"
+  }
+]

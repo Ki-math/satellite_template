@@ -1,0 +1,10 @@
+Scope,Components,Connectors,UnconnectedPorts
+SatelliteBusArchitecture,10,47,0
+ADCS,8,34,0
+CDH,4,33,0
+EPS,4,34,0
+Payload,2,11,0
+Propulsion,4,16,0
+Structure,2,15,0
+TTC,3,16,0
+Thermal,4,21,0

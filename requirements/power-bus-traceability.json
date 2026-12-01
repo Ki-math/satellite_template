@@ -1,0 +1,107 @@
+[
+  {
+    "Id": "REQ_SAT_022",
+    "BusComponents": [
+      "EPS/SolarArray",
+      "SunEnvironment"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_023",
+    "BusComponents": [
+      "EPS/ChargeController",
+      "EPS/Battery",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_024",
+    "BusComponents": [
+      "EPS/Battery",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_025",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FaultManagement"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_026",
+    "BusComponents": [
+      "EPS/PCDU",
+      "CDH/FaultManagement"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_027",
+    "BusComponents": [
+      "ADCS/ReactionWheels",
+      "ADCS/Magnetorquers",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_028",
+    "BusComponents": [
+      "CDH",
+      "ADCS",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_029",
+    "BusComponents": [
+      "Thermal/ThermalController",
+      "Thermal/Heaters",
+      "Thermal/Radiators"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_030",
+    "BusComponents": [
+      "EPS",
+      "Thermal",
+      "CDH"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_031",
+    "BusComponents": [
+      "TTC/Transceiver",
+      "CDH/FlightComputer"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_032",
+    "BusComponents": [
+      "Structure/DeploymentMechanisms",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_033",
+    "BusComponents": [
+      "Propulsion/PropulsionController",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_034",
+    "BusComponents": [
+      "Payload/PayloadController",
+      "EPS/PCDU"
+    ]
+  },
+  {
+    "Id": "REQ_SAT_035",
+    "BusComponents": [
+      "EPS",
+      "EPS/SolarArray",
+      "EPS/Battery",
+      "EPS/PCDU"
+    ]
+  }
+]

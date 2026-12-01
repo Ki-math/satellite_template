@@ -1,0 +1,15 @@
+Id,ImplementationSID,ArchitectureComponent,BusComponents,ImplementLinks
+REQ_SAT_022,SatelliteMILS:373,Spacecraft dynamics/PowerSystem/Illumination,EPS/SolarArray;SunEnvironment,4
+REQ_SAT_023,SatelliteMILS:405,Spacecraft dynamics/PowerSystem/ElectricalNetwork,EPS/ChargeController;EPS/Battery;EPS/PCDU,5
+REQ_SAT_024,SatelliteMILS:359,Spacecraft dynamics/PowerSystem/PCDU,EPS/Battery;EPS/PCDU,4
+REQ_SAT_025,SatelliteMILS:359,Spacecraft dynamics/PowerSystem/PCDU,EPS/PCDU;CDH/FaultManagement,4
+REQ_SAT_026,SatelliteMILS:359,Spacecraft dynamics/PowerSystem/PCDU,EPS/PCDU;CDH/FaultManagement,4
+REQ_SAT_027,SatelliteMILS:30,Spacecraft dynamics/Actuators,ADCS/ReactionWheels;ADCS/Magnetorquers;EPS/PCDU,5
+REQ_SAT_028,SatelliteMILS:337,Spacecraft dynamics/PowerSystem/BusLoads,CDH;ADCS;EPS/PCDU,5
+REQ_SAT_029,SatelliteMILS:382,Spacecraft dynamics/PowerSystem/ThermalState,Thermal/ThermalController;Thermal/Heaters;Thermal/Radiators,5
+REQ_SAT_030,SatelliteMILS:329,Spacecraft dynamics/PowerSystem,EPS;Thermal;CDH,5
+REQ_SAT_031,SatelliteMILS:337,Spacecraft dynamics/PowerSystem/BusLoads,TTC/Transceiver;CDH/FlightComputer,4
+REQ_SAT_032,SatelliteMILS:337,Spacecraft dynamics/PowerSystem/BusLoads,Structure/DeploymentMechanisms;EPS/PCDU,4
+REQ_SAT_033,SatelliteMILS:337,Spacecraft dynamics/PowerSystem/BusLoads,Propulsion/PropulsionController;EPS/PCDU,4
+REQ_SAT_034,SatelliteMILS:337,Spacecraft dynamics/PowerSystem/BusLoads,Payload/PayloadController;EPS/PCDU,4
+REQ_SAT_035,SatelliteMILS:395,Spacecraft dynamics/PowerSystem/ElectricalNetwork,EPS;EPS/SolarArray;EPS/Battery;EPS/PCDU,6

@@ -1,0 +1,67 @@
+[
+  {
+    "Path": "MagnetorquerControl/AllocationAndBdot",
+    "File": "magneticAllocation.m",
+    "SID": "MagnetorquerControl:3"
+  },
+  {
+    "Path": "SatelliteGNC/AttitudeControl/ShortestArcError",
+    "File": "shortestArcError.m",
+    "SID": "SatelliteGNC:41"
+  },
+  {
+    "Path": "SatelliteGNC/Guidance/LVLHFrame",
+    "File": "computeLVLHFrame.m",
+    "SID": "SatelliteGNC:33"
+  },
+  {
+    "Path": "SatelliteGNC/Navigation/AttitudeEstimate",
+    "File": "propagateAttitude.m",
+    "SID": "SatelliteGNC:51"
+  },
+  {
+    "Path": "SatelliteMILS/Sensors/StarTracker/AvailabilityAndTiming/DeliveryAndAge",
+    "File": "trackerDelivery.m",
+    "SID": "SatelliteMILS:194"
+  },
+  {
+    "Path": "SatelliteMILS/Sensors/StarTracker/AvailabilityAndTiming/MeasurementValidity",
+    "File": "trackerValidity.m",
+    "SID": "SatelliteMILS:188"
+  },
+  {
+    "Path": "SatelliteMILS/Sensors/StarTracker/QuaternionMeasurement/AngularErrorToQuaternion",
+    "File": "rotationToQuaternion.m",
+    "SID": "SatelliteMILS:181"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/Actuators/ReactionWheels/MomentumBalance",
+    "File": "wheelMomentumStep.m",
+    "SID": "SatelliteMILS:240"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/PowerSystem/BusLoads/Compute",
+    "File": "computeBusLoads.m",
+    "SID": "SatelliteMILS:341"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/PowerSystem/ElectricalTelemetry/Compute",
+    "File": "computePowerTelemetry.m",
+    "SID": "SatelliteMILS:492"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/PowerSystem/Illumination/Compute",
+    "File": "computeIllumination.m",
+    "SID": "SatelliteMILS:376"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/PowerSystem/PCDU/Compute",
+    "File": "distributePower.m",
+    "SID": "SatelliteMILS:479"
+  },
+  {
+    "Path": "SatelliteMILS/Spacecraft dynamics/PowerSystem/ThermalState/Compute",
+    "File": "computeThermalStep.m",
+    "SID": "SatelliteMILS:385"
+  }
+]

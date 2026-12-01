@@ -1,0 +1,36 @@
+Id,Component,ImplementationSID,Status
+REQ_SAT_001,Spacecraft dynamics/6DOF,SatelliteMILS:20,Draft
+REQ_SAT_002,ReferenceOrbit,SatelliteMILS:35,Draft
+REQ_SAT_003,Sensors,SatelliteMILS:25,Draft
+REQ_SAT_004,FlightSoftwareGNC,SatelliteGNC:10,Draft
+REQ_SAT_005,FlightSoftwareGNC,SatelliteGNC:15,Draft
+REQ_SAT_006,FlightSoftwareGNC,SatelliteGNC:20,Draft
+REQ_SAT_007,Spacecraft dynamics/Actuators,SatelliteMILS:30,Draft
+REQ_SAT_008,FlightSoftwareGNC,SatelliteMILS:46,Draft
+REQ_SAT_009,Visualization,SatelliteMILS:39,Draft
+REQ_SAT_010,Spacecraft dynamics/6DOF,SatelliteMILS:47,Draft
+REQ_SAT_011,Spacecraft dynamics/Actuators,MagnetorquerControl:3,Draft
+REQ_SAT_012,Sensors,SatelliteMILS:55,Draft
+REQ_SAT_013,Sensors,SatelliteMILS:50,Draft
+REQ_SAT_014,Sensors,SatelliteMILS:60,Draft
+REQ_SAT_015,FlightSoftwareGNC,SatelliteGNC:51,Draft
+REQ_SAT_016,Spacecraft dynamics/MagneticEnvironment,SatelliteMILS:146,Draft
+REQ_SAT_017,Spacecraft dynamics/Actuators,SatelliteMILS:207,Draft
+REQ_SAT_018,Spacecraft dynamics,SatelliteMILS:140,Draft
+REQ_SAT_019,FlightSoftwareGNC,SatelliteMILS:46,Draft
+REQ_SAT_020,Visualization,SatelliteMILS:39,Draft
+REQ_SAT_021,Visualization,SatelliteMILS:39,Draft
+REQ_SAT_022,Spacecraft dynamics/PowerSystem/Illumination,SatelliteMILS:373,Draft
+REQ_SAT_023,Spacecraft dynamics/PowerSystem/ElectricalNetwork,SatelliteMILS:405,Draft
+REQ_SAT_024,Spacecraft dynamics/PowerSystem/PCDU,SatelliteMILS:359,Draft
+REQ_SAT_025,Spacecraft dynamics/PowerSystem/PCDU,SatelliteMILS:359,Draft
+REQ_SAT_026,Spacecraft dynamics/PowerSystem/PCDU,SatelliteMILS:359,Draft
+REQ_SAT_027,Spacecraft dynamics/Actuators,SatelliteMILS:30,Draft
+REQ_SAT_028,Spacecraft dynamics/PowerSystem/BusLoads,SatelliteMILS:337,Draft
+REQ_SAT_029,Spacecraft dynamics/PowerSystem/ThermalState,SatelliteMILS:382,Draft
+REQ_SAT_030,Spacecraft dynamics/PowerSystem,SatelliteMILS:329,Draft
+REQ_SAT_031,Spacecraft dynamics/PowerSystem/BusLoads,SatelliteMILS:337,Draft
+REQ_SAT_032,Spacecraft dynamics/PowerSystem/BusLoads,SatelliteMILS:337,Draft
+REQ_SAT_033,Spacecraft dynamics/PowerSystem/BusLoads,SatelliteMILS:337,Draft
+REQ_SAT_034,Spacecraft dynamics/PowerSystem/BusLoads,SatelliteMILS:337,Draft
+REQ_SAT_035,Spacecraft dynamics/PowerSystem/ElectricalNetwork,SatelliteMILS:395,Draft

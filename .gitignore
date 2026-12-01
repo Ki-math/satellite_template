@@ -1,0 +1,11 @@
+work/
+cache/
+**/slprj/
+slprj/
+codegen/
+*.slxc
+*.mex*
+*.autosave
+*.asv
+*.slx.r*
+*.slx.autosave
